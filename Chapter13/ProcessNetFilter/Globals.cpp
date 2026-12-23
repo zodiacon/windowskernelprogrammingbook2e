@@ -50,7 +50,9 @@ NTSTATUS Globals::RegisterCallouts(PDEVICE_OBJECT devObj) {
 		callout.calloutKey = *guid;
 		callout.notifyFn = OnCalloutNotify;
 		callout.classifyFn = OnCalloutClassify;
-		status |= FwpsCalloutRegister(devObj, &callout, nullptr);
+		status = FwpsCalloutRegister(devObj, &callout, nullptr);
+		if (!NT_SUCCESS(status))
+			break;
 	}
 	return status;
 }
@@ -97,10 +99,10 @@ NTSTATUS Globals::DoCalloutNotify(FWPS_CALLOUT_NOTIFY_TYPE notifyType, const GUI
 		RtlStringFromGUID(*filterKey, &sguid);
 
 	if (notifyType == FWPS_CALLOUT_NOTIFY_ADD_FILTER) {
-		KdPrint((DRIVER_PREFIX "Filter added: %wZ\n", sguid));
+		KdPrint((DRIVER_PREFIX "Filter added: %wZ\n", &sguid));
 	}
 	else if (notifyType == FWPS_CALLOUT_NOTIFY_DELETE_FILTER) {
-		KdPrint((DRIVER_PREFIX "Filter deleted: %wZ\n", sguid));
+		KdPrint((DRIVER_PREFIX "Filter deleted: %wZ\n", &sguid));
 	}
 	if (filterKey)
 		RtlFreeUnicodeString(&sguid);

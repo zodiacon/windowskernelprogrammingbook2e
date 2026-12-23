@@ -5,7 +5,7 @@ enum class PoolType : ULONG64 {
 	NonPaged = POOL_FLAG_NON_PAGED,
 	NonPagedExecute = POOL_FLAG_NON_PAGED_EXECUTE,
 	CacheAligned = POOL_FLAG_CACHE_ALIGNED,
-	Uninitialized = POOL_FLAG_CACHE_ALIGNED,
+	Uninitialized = POOL_FLAG_UNINITIALIZED,
 	ChargeQuota = POOL_FLAG_USE_QUOTA,
 	RaiseOnFailure = POOL_FLAG_RAISE_ON_FAILURE,
 	Session = POOL_FLAG_SESSION,

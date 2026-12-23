@@ -294,7 +294,7 @@ FLT_PREOP_CALLBACK_STATUS OnPreDirectoryControl(PFLT_CALLBACK_DATA Data, PCFLT_R
 				//
 				// found directory. fail request
 				//
-				KdPrint((DRIVER_PREFIX "Found: %wZ\n", path));
+				KdPrint((DRIVER_PREFIX "Found: %wZ\n", &path));
 				Data->IoStatus.Status = STATUS_NOT_FOUND;
 				Data->IoStatus.Information = 0;
 				status = FLT_PREOP_COMPLETE;

@@ -55,7 +55,7 @@ void EnumProcesses() {
             DbgPrint("PID: %u Session: %u Handles: %u Threads: %u Image: %wZ\n",
                 HandleToULong(info->UniqueProcessId),
                 info->SessionId, info->HandleCount,
-                info->NumberOfThreads, info->ImageName);
+                info->NumberOfThreads, &info->ImageName);
             count++;
             if (info->NextEntryOffset == 0)
                 break;

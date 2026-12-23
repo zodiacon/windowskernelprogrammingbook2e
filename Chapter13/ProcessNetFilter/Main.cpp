@@ -41,6 +41,7 @@ extern "C" NTSTATUS DriverEntry(PDRIVER_OBJECT DriverObject, PUNICODE_STRING) {
 
 	if (!NT_SUCCESS(status)) {
 		KdPrint((DRIVER_PREFIX "DriverEntry failed (0x%X)\n", status));
+		delete g_Data;		// also unregisters any registered callouts
 		if (symLinkCreated)
 			IoDeleteSymbolicLink(&symLink);
 		IoDeleteDevice(devObj);
